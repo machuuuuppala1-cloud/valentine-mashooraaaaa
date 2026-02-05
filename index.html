@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Mashoora 💖</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Playfair Display',serif;
+  background:linear-gradient(120deg,#ffd6e8,#f9c5d1,#fbc2eb);
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#2b2b2b;
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:floatUp linear infinite;
+  opacity:.7;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:0}
+  10%{opacity:1}
+  100%{transform:translateY(-110vh);opacity:0}
+}
+
+.container{
+  text-align:center;
+  background:rgba(255,255,255,.7);
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,.15);
+  width:90%;
+  max-width:420px;
+}
+
+h1{
+  font-size:28px;
+  margin-bottom:15px;
+}
+
+h2{
+  font-size:22px;
+  margin-bottom:25px;
+}
+
+button{
+  padding:14px 28px;
+  font-size:16px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  margin:10px;
+  font-family:inherit;
+}
+
+#yes{
+  background:#ff5fa2;
+  color:#fff;
+}
+
+#no{
+  background:#444;
+  color:#fff;
+  position:absolute;
+}
+
+.fade{
+  animation:fadeIn 1.5s ease forwards;
+}
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+/* typing animation */
+.typing{
+  width:0;
+  overflow:hidden;
+  border-right:2px solid #333;
+  white-space:nowrap;
+  animation:typing 8s steps(120,end) forwards;
+}
+@keyframes typing{
+  to{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<script>
+for(let i=0;i<30;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML=["💖","💞","💕","💘","💗"][Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+<div class="container fade" id="page1">
+  <h1>Mashoora 💖</h1>
+  <h2>Will you be my Valentine? 💘</h2>
+
+  <button id="yes" onclick="yesClicked()">YES 😍</button>
+  <button id="no" ontouchstart="moveNo()">NO 😏</button>
+</div>
+
+<script>
+let noTexts=[
+  "Are you sure? 😏",
+  "Think again 💭",
+  "My heart says YES ❤️",
+  "Don’t break my heart 🥺",
+  "You know you want to 😜",
+  "Still NO? 😭"
+];
+let count=0;
+
+function moveNo(){
+  const b=document.getElementById("no");
+  b.style.left=Math.random()*(window.innerWidth-100)+"px";
+  b.style.top=Math.random()*(window.innerHeight-50)+"px";
+  b.innerText=noTexts[count%noTexts.length];
+  count++;
+}
+
+function yesClicked(){
+document.body.innerHTML=`
+<div class="container fade">
+  <h1>YAY I KNEW THAT 😍💖</h1>
+
+  <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" width="120"><br><br>
+
+  <p class="typing">
+Hey my love 🫶💞 I just want you to know how much you truly mean to me. You’re not just a part of my life, you’re my comfort, my peace, my happiness 🌸💗 Whenever you smile, my heart feels lighter, and whenever you’re sad, all I want to do is hold you close and make everything better 🤍🥹 I may not always find the perfect words, but my feelings for you are real, pure, and constant 💕✨ I’m here for you today, tomorrow, and always 🫂💖
+  </p>
+
+  <br><br>
+  <img src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif" width="120">
+  <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" width="120">
+
+  <p style="margin-top:20px;font-weight:bold;">Mashoora, I love you 💖🥰</p>
+</div>`;
+}
+</script>
+
+</body>
+</html>
